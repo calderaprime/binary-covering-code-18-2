@@ -1,0 +1,40 @@
+constant: covering-code-2-18-2
+bound: lower
+value: 1703
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCoveringEighteenTwo
+  theorem: LeapsInBounds.Proofs.BinaryCoveringEighteenTwo.lower_18_2
+submitted_by: calderaprime
+date: 2026-12-28
+notes: >-
+  Lean proof of K2(18, 2) >= 1703, one more than the published lower bound 1702
+  (Zhang 1991): a new bound, found by a computer search over linear inequalities
+  on local counts. For a word u let A_i be the number of codewords at distance i
+  from u. From the covering inequality A_0 + A_1 + A_2 >= 1 the proof derives a
+  chain of 17 inequalities sum_i l_i A_i >= r valid at every word: each new one
+  holds for every vector of natural numbers, bounded by the sphere sizes, that
+  satisfies the earlier ones and their sums over the spheres of radius 1, 2 and
+  3 around a word, which are again inequalities in the A_i by the intersection
+  numbers of the Hamming scheme. Steps 1 to 16 have the coefficients C(7+k, k)
+  in pairs (..., 36, 36, 8, 8, 1, 1, with the leading ones capped at r); each is
+  one rounded nonnegative integer combination. Step 17 is an integer program in
+  the 19 counts with 68 hypotheses. Its certificate is a branch-and-bound tree
+  with 28267 leaves, computed with exact rational linear programming; every leaf
+  is a rounded combination of at most 13 hypotheses and of the bounds on its
+  path. Lean checks the leaves one by one (modules BinaryCoveringEighteenTwo.T1
+  to T31, one kernel computation per leaf) and combines them with a split lemma
+  (a count is at most t or at least t + 1). Averaging the last inequality over
+  the 2^18 words gives 110378978301 * 2^18 <= |C| * 17000697348821, and 1702 *
+  17000697348821 is smaller than the left side by 44002, hence |C| >= 1703. All
+  right sides are exact integer-programming minima (OR-Tools CP-SAT), recomputed
+  independently twice with separate code; the tree was checked by three separate
+  exact checkers before Lean. The general rules are in the module
+  QaryCoveringShellLP, which generalizes TernaryCoveringShellCG
+  (ramuza0113-sketch; q = 3, two rounds of Chvatal-Gomory rounding) to every
+  alphabet size and to integer steps with certificates; the method is the method
+  of linear inequalities of van Wee (1988) and Zhang (1991) with the integer
+  hull taken at every round. Build: about 25 minutes of kernel computation in 31
+  small modules (peak memory about 1.7 GB each); no native_decide; axioms
+  propext, Classical.choice, Quot.sound. Found and proved by AI agents (Claude)
+  for calderaprime, who submits it.
